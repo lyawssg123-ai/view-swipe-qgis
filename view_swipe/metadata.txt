@@ -1,0 +1,35 @@
+[general]
+name=View Swipe (Raster Curtain Compare)
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+description=Compare two rasters with an ENVI style swipe curtain. Drag the divider (vertical or horizontal) to flip between the two layers, while pixels whose band or NDVI difference exceeds a threshold are painted as translucent hotspots. The dock shows the changed area share and the maximum difference position of the current view, exports change patches to a temporary vector layer in one click, and labels both ends of the divider with the acquisition date and sensor read from the raster metadata.
+about=An enhanced swipe curtain for raster pairs, modelled on the ENVI View Swipe tool but built around "what changed" instead of only "where am I".
+    Four parts:
+    1. Swipe curtain - two layers rendered off screen and split at a draggable divider, vertical or horizontal, with a handle, keyboard free dragging and Shift-click to jump the divider anywhere on the canvas.
+    2. Change hotspots - band difference (A band minus B band, bands may differ) or NDVI difference (red and near infrared bands set per layer, defaults 3/4 for Landsat, 4/8 for Sentinel-2). A threshold decides which pixels count as changed; hotspots are drawn either as translucent colour blocks or as edge outlines only. Red means higher in A, blue means lower in A.
+    3. Live statistics and export - changed pixel share, changed area, mean and maximum difference with the coordinates of the maximum, all recomputed for the current canvas extent. One click polygonizes the change mask into a temporary GeoPackage vector layer with dn, area_m2, area_km2 and px_count fields.
+    4. Temporal metadata - date, sensor, cloud cover and pixel size are read from GDAL and QGIS metadata, falling back to the file name, and shown both at the two ends of the divider and in a side by side table, so the two dates are never mixed up.
+    The comparison is display only: nothing is resampled, reprojected to disk or written into your project except the temporary patch layer you ask for. Both layers are rendered with the current canvas styling, so band combinations, stretching and transparency you already set are respected.
+    Differences to similar plugins: MapSwipeTool and SwipeMaster are pure visual swipes without difference analysis; tiff_slider animates a single layer over time; dual_profile_viewer is a profile tool. This plugin adds threshold based change detection, live statistics and patch export to the swipe itself.
+    Tested with QGIS 3.44 LTR on Windows, with Sentinel-2 and Landsat 8/9 scenes in UTM and geographic CRS.
+    Author note: 中文说明 - 仿 ENVI View Swipe 的增强版卷帘：拖动分割线对比两期影像，按波段差值或 NDVI 差值实时标出变化显著区，侧栏统计当前视窗的变化占比与最大差值位置，可一键导出变化图斑，并在分割线两端标注各自的日期与传感器。
+version=1.0.0
+author=李迎奥
+email=3563271561@qq.com
+category=Raster
+tags=raster,swipe,curtain,compare,change detection,ndvi,difference,time series
+homepage=https://github.com/lyawssg123-ai/view-swipe-qgis
+repository=https://github.com/lyawssg123-ai/view-swipe-qgis
+tracker=https://github.com/lyawssg123-ai/view-swipe-qgis/issues
+icon=icon.png
+experimental=False
+deprecated=False
+server=False
+hasProcessingProvider=no
+changelog=1.0.0 - First public release.
+    Swipe curtain for two raster layers: vertical or horizontal divider, draggable by the line or the handle, Shift-click to place it anywhere, optional divider, handle, legend and date labels when taking screenshots.
+    Change hotspots from band difference or NDVI difference, with a user threshold, adjustable opacity and two display modes (translucent blocks or edge outlines only). Lake, harvest and afforestation changes in the bundled demo data are detected correctly.
+    Live statistics for the current canvas extent: changed pixel share, changed area, mean difference and maximum difference with its map coordinates.
+    One click export of the change mask to a temporary polygon layer (GeoPackage, in memory of the session) with dn, area_m2, area_km2 and px_count fields, styled with a red outline.
+    Temporal metadata panel: date, sensor, cloud cover, pixel size and CRS for both layers, read from GDAL/QGIS metadata with a file name fallback, and drawn at both ends of the divider.
+    Qt5/Qt6 compatible enum handling, so the plugin loads on both QGIS 3 and QGIS 4 builds.
